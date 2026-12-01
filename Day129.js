@@ -37,3 +37,30 @@ if (original === rev) {
 }
 
 
+// Question 2 – Find the Largest Number in an Array
+// Concept: Arrays, for loop, if condition, Comparison Operators.
+// You are given an array of numbers. Find the largest number without using Math.max().
+// Input:
+// let numbers = [10, 45, 23, 89, 12, 67];
+// Expected Output:
+// Largest Number: 89
+// Requirements:
+// 1. Create an array named numbers.
+// 2. Declare a variable named largest.
+// 3. Initially assign the first array element to largest.
+// 4. Use a for loop to iterate through the array.
+// 5. Compare each element with largest.
+// 6. If the current element is greater, update largest.
+// 7. Print the largest number.
+
+let numbers = [10, 45, 23, 89, 12, 67];
+
+let largest = numbers[0];
+
+for(let number of numbers){
+    if (largest < number) {
+        largest = number;
+    }
+}
+
+console.log(`Largest Number: ${largest}`);
