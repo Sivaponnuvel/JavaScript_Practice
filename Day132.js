@@ -30,3 +30,31 @@ else{
 }
 
 
+// Question 2 – Electricity Bill Calculator
+// Interview concepts: Conditional Statements, Arithmetic Operators, Comparison Operators.
+// Create a variable:
+// let units = 250;
+// Calculate the electricity bill based on these conditions:
+// Units consumed	Rate per unit
+// 0–100	₹2
+// 101–200	₹3
+// Above 200	₹5
+// Requirements:
+// 1. If units are 100 or below, calculate units * 2.
+// 2. If units are above 100 and up to 200, calculate units * 3.
+// 3. If units are above 200, calculate units * 5.
+// 4. Print the final electricity bill.
+// Expected output:
+// Electricity Bill: 1250
+
+let units = 250;
+
+if (units <= 100){
+    console.log(`Electricity Bill: ${units * 2}`);
+}
+else if (units <= 200){
+    console.log(`Electricity Bill: ${units * 3}`);
+}
+else {
+    console.log(`Electricity Bill: ${units * 5}`);
+}
