@@ -35,3 +35,39 @@ let result = employees.filter((employee) => {
 console.log(result);
 
 
+// Question 2 – Filter Products by Category and Price
+// Interview concepts: filter(), Multiple Conditions, Logical AND (&&).
+// Given product details:
+// let products = [
+//     { id: 1, name: "Laptop", category: "Electronics", price: 50000 },
+//     { id: 2, name: "Mobile", category: "Electronics", price: 20000 },
+//     { id: 3, name: "Shirt", category: "Fashion", price: 1500 },
+//     { id: 4, name: "Headphones", category: "Electronics", price: 3000 },
+//     { id: 5, name: "Shoes", category: "Fashion", price: 2500 }
+// ];
+// Requirements:
+// 1. Use filter() method.
+// 2. Filter products whose category is "Electronics".
+// 3. Product price must be greater than 10000.
+// 4. Both conditions must be satisfied.
+// 5. Store the result in a new array.
+// 6. Print the filtered products.
+// Expected output:
+// [
+//   { id: 1, name: 'Laptop', category: 'Electronics', price: 50000 },
+//   { id: 2, name: 'Mobile', category: 'Electronics', price: 20000 }
+// ]
+
+let products = [
+    { id: 1, name: "Laptop", category: "Electronics", price: 50000 },
+    { id: 2, name: "Mobile", category: "Electronics", price: 20000 },
+    { id: 3, name: "Shirt", category: "Fashion", price: 1500 },
+    { id: 4, name: "Headphones", category: "Electronics", price: 3000 },
+    { id: 5, name: "Shoes", category: "Fashion", price: 2500 }
+];
+
+let answer = products.filter((product) => {
+    return product.category === "Electronics" && product.price >= 10000;
+})
+
+console.log(answer);
