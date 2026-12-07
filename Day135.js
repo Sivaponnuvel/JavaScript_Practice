@@ -31,3 +31,40 @@ employees.forEach((employee) => {
 });
 
 
+// Question 2 – Calculate Total Shopping Price
+// Interview concepts: forEach(), Array, Accumulator Variable, Arithmetic Operators.
+// Given shopping cart:
+// let cart = [
+//     { product: "Laptop", price: 50000 },
+//     { product: "Mobile", price: 20000 },
+//     { product: "Headphones", price: 3000 },
+//     { product: "Keyboard", price: 2000 }
+// ];
+// Requirements:
+// 1. Create a variable total = 0.
+// 2. Use forEach() to iterate through the cart.
+// 3. Add each product's price to total.
+// 4. Print each product name and price.
+// 5. Finally, print the total shopping price.
+// Expected output:
+// Laptop: 50000
+// Mobile: 20000
+// Headphones: 3000
+// Keyboard: 2000
+// Total Shopping Price: 75000
+
+let cart = [
+    { product: "Laptop", price: 50000 },
+    { product: "Mobile", price: 20000 },
+    { product: "Headphones", price: 3000 },
+    { product: "Keyboard", price: 2000 }
+];
+
+let total = 0;
+
+cart.forEach((cart) => {
+    total += cart.price;
+    console.log(`${cart.product}: ${cart.price}`);
+});
+
+console.log(`Total Shopping Price: ${total}`);
