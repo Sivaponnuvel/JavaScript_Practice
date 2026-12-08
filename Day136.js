@@ -42,3 +42,45 @@ let result = products.map((product) => {
 console.log(result);
 
 
+// Question 2 – Employee Salary Increment
+// Interview concepts: map(), Array of Objects, Object Transformation, Arithmetic Operators.
+// Given employee details:
+// let employees = [
+//     { id: 101, name: "Arun", salary: 25000 },
+//     { id: 102, name: "Kumar", salary: 40000 },
+//     { id: 103, name: "Priya", salary: 30000 },
+//     { id: 104, name: "Divya", salary: 50000 }
+// ];
+// Requirements:
+// 1. Use map() method.
+// 2. Give every employee a 10% salary increment.
+// 3. Create a new array containing employee ID, name, original salary and updated salary.
+// 4. Print the updated employee details.
+// Expected output:
+// [
+//     { id: 101, name: "Arun", originalSalary: 25000, updatedSalary: 27500 },
+//     { id: 102, name: "Kumar", originalSalary: 40000, updatedSalary: 44000 },
+//     { id: 103, name: "Priya", originalSalary: 30000, updatedSalary: 33000 },
+//     { id: 104, name: "Divya", originalSalary: 50000, updatedSalary: 55000 }
+// ]
+
+let employees = [
+    { id: 101, name: "Arun", salary: 25000 },
+    { id: 102, name: "Kumar", salary: 40000 },
+    { id: 103, name: "Priya", salary: 30000 },
+    { id: 104, name: "Divya", salary: 50000 }
+];
+
+let answer = employees.map((employee) => {
+
+    let increment = employee.salary * 10 / 100;
+
+    return {
+        id: employee.id,
+        name: employee.name,
+        originalSalary: employee.salary,
+        updatedSalary: increment + employee.salary
+    };
+})
+
+console.log(answer);
