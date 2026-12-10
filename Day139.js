@@ -1,0 +1,43 @@
+// 🟢 Question 1 – Safe Calculator Using Exception Handling
+// Interview Topics: try, catch, finally, throw, Number conversion.
+// Task: Create a function named divideNumbers().
+// Requirements:
+// 1. Accept two parameters: num1 and num2.
+// 2. Convert both values into numbers using Number().
+// 3. If either value is not a valid number, throw "Invalid Input".
+// 4. If num2 is zero, throw "Cannot divide by zero".
+// 5. Otherwise, calculate and return the division result.
+// 6. Use try/catch/finally when calling the function.
+// 7. Print the result or error message.
+// 8. finally block should print "Calculator Execution Completed".
+// Test these inputs:
+// num1	num2	Expected result
+// 20	5	4
+// 20	0	Cannot divide by zero
+// abc	5	Invalid Input
+
+function divideNumbers(num1, num2) {
+    num1 = Number(num1);
+    num2 = Number(num2);
+
+    if (isNaN(num1) || isNaN(num2)){
+        throw new Error("Invalid Input");
+    }
+    if (num2 === 0) {
+        throw new Error("Cannot divide by zero");
+    }
+    return num1 / num2;
+}
+
+try {
+    let result = divideNumbers(20, 5);
+    console.log(result);
+} 
+catch (error) {
+    console.log(error.message);
+} 
+finally {
+    console.log("Calculator Execution Completed");
+}
+
+
