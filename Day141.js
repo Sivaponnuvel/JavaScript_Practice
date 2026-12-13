@@ -38,3 +38,79 @@ checkPayment(1500)
     });
 
 
+// 🟢 Question 2 – Promise.all()
+// Interview Topics: Promise.all(), Multiple Promises, Asynchronous Execution.
+// Given:
+// function getUser() {
+//     return new Promise((resolve) => {
+//         setTimeout(() => {
+//             resolve("User Data Loaded");
+//         }, 2000);
+//     });
+// }
+// function getProducts() {
+//     return new Promise((resolve) => {
+//         setTimeout(() => {
+//             resolve("Product Data Loaded");
+//         }, 3000);
+//     });
+// }
+// function getOrders() {
+//     return new Promise((resolve) => {
+//         setTimeout(() => {
+//             resolve("Order Data Loaded");
+//         }, 1000);
+//     });
+// }
+// Task:
+// 1. Create an array named allData.
+// 2. Store the three function calls inside the array.
+// 3. Use Promise.all() to execute all three Promises.
+// 4. Use .then() to receive all results.
+// 5. Display each result using forEach().
+// 6. Use .catch() to handle errors.
+// 7. Use .finally() to display "All Data Loading Completed".
+// Expected Output (approximately after 3 seconds):
+// User Data Loaded
+// Product Data Loaded
+// Order Data Loaded
+// All Data Loading Completed
+
+function getUser() {
+    return new Promise((resolve) => {
+        setTimeout(() => {
+            resolve("User Data Loaded");
+        }, 2000);
+    });
+}
+
+function getProducts() {
+    return new Promise((resolve) => {
+        setTimeout(() => {
+            resolve("Product Data Loaded");
+        }, 3000);
+    });
+}
+
+function getOrders() {
+    return new Promise((resolve) => {
+        setTimeout(() => {
+            resolve("Order Data Loaded");
+        }, 1000);
+    });
+}
+
+const allData = [getUser(), getProducts(), getOrders()];
+
+Promise.all(allData)
+    .then((result) => {
+        result.forEach((answer) => {
+            console.log(answer);
+        })
+    })
+    .catch((error) => {
+        console.log(error);
+    })
+    .finally(() => {
+        console.log("All Data Loading Completed");
+    });
