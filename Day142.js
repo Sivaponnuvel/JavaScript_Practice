@@ -81,3 +81,58 @@ async function loadDashboard() {
 loadDashboard();
 
 
+// 🟢 Question 2 – Async Function with Promise.race()
+// Interview Topics: async, await, Promise.race(), setTimeout(), Error Handling.
+// Given:
+// function fastTask() {
+//     return new Promise((resolve) => {
+//         setTimeout(() => {
+//             resolve("Fast Task Completed");
+//         }, 2000);
+//     });
+// }
+// function slowTask() {
+//     return new Promise((resolve) => {
+//         setTimeout(() => {
+//             resolve("Slow Task Completed");
+//         }, 4000);
+//     });
+// }
+// Task:
+// 1. Create an async function named executeTask().
+// 2. Use Promise.race() with fastTask() and slowTask().
+// 3. Use await to receive the first settled result.
+// 4. Print the result.
+// 5. Use try/catch to handle errors.
+// 6. Call executeTask().
+// Expected Output (after approximately 2 seconds):
+// Fast Task Completed
+
+function fastTask() {
+    return new Promise((resolve) => {
+        setTimeout(() => {
+            resolve("Fast Task Completed");
+        }, 2000);
+    });
+}
+
+function slowTask() {
+    return new Promise((resolve) => {
+        setTimeout(() => {
+            resolve("Slow Task Completed");
+        }, 4000);
+    });
+}
+
+async function executeTask() {
+    try {
+        const result = await Promise.race([fastTask(), slowTask()]);
+
+        console.log(result);
+
+    } catch (error) {
+        console.log(error.message);
+    }
+}
+
+executeTask();
