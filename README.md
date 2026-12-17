@@ -152,6 +152,7 @@ I am consistently improving my JavaScript fundamentals, logical thinking, and pr
 * Day143 – Completed ✅
 * Day144 – Completed ✅
 * Day145 – Completed ✅
+* Day146 – Completed ✅
 
 ---
 
