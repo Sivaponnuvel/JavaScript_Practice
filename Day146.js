@@ -55,3 +55,37 @@ sortedEmployees.forEach(employee => {
 });
 
 
+// 🟢 Question 2 – Advanced Array Methods
+// Interview Topics: find(), findIndex(), some(), every(), includes().
+// Given:
+// let numbers = [12, 25, 30, 45, 50, 60];
+// Requirements:
+// 1. Use find() to find the first number greater than 40.
+// 2. Use findIndex() to find the index of the number 30.
+// 3. Use some() to check whether at least one number is greater than 50.
+// 4. Use every() to check whether all numbers are greater than 10.
+// 5. Use includes() to check whether the array contains 45.
+// 6. Display all results.
+// Expected Output:
+// First Number Greater Than 40: 45
+// Index of 30: 2
+// Some Numbers Greater Than 50: true
+// Every Number Greater Than 10: true
+// Includes 45: true
+
+let numbers = [12, 25, 30, 45, 50, 60];
+
+const find = numbers.find(number => number > 40);
+console.log(`First Number Greater Than 40: ${find}`);
+
+const findIndex = numbers.findIndex(number => number === 30);
+console.log(`Index of 30: ${findIndex}`);
+
+const some = numbers.some(number => number > 50);
+console.log(`Some Numbers Greater Than 50: ${some}`);
+
+const every = numbers.every(number => number > 10);
+console.log(`Every Number Greater Than 10: ${every}`);
+
+const includes = numbers.includes(45);
+console.log(`Includes 45: ${includes}`);
