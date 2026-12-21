@@ -25,3 +25,34 @@ async function getStudent() {
 getStudent();
 
 
+// 🟢 Question 2 – Async Function with Error Handling
+// Interview Topics: async, await, try, catch, throw.
+// Task:
+// Create an async function named checkAge(age).
+// Requirements:
+// 1. Accept an age as a parameter.
+// 2. If age is less than 18, throw an error with the message "Not Eligible".
+// 3. If age is 18 or above, return "Eligible".
+// 4. Use try...catch to handle the error.
+// 5. Display the appropriate message.
+// Test cases:
+// checkAge(20);
+// // Expected: Eligible
+// checkAge(15);
+// // Expected: Not Eligible
+
+async function checkAge(age) {
+    try {
+        if (age < 18) {
+            throw new Error("Not Eligible");
+        } else {
+            console.log("Eligible");
+            return "Eligible";
+        }
+    } catch (error) {
+        console.log(error.message);
+    }
+}
+
+checkAge(15);
+checkAge(20);
