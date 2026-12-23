@@ -44,3 +44,43 @@ async function getAllStudents() {
 getAllStudents();
 
 
+// Question 2 – Promise.race() with Async/Await
+// Interview Topics: Promise.race(), async, await, setTimeout().
+// Task:
+// Create an async function named getFastestResponse().
+// Requirements:
+// 1. Create three Promises.
+// 2. Resolve them after 3 seconds, 1 second, and 2 seconds.
+// 3. Use these messages:
+//    - "Server 1 Response"
+//    - "Server 2 Response"
+//    - "Server 3 Response"
+// 4. Use Promise.race() to find the first settled Promise.
+// 5. Use await to get the result.
+// 6. Display the result.
+// Expected output:
+// Server 2 Response
+
+async function getFastestResponse() {
+    let promise1 = new Promise((resolve, reject) => {
+        setTimeout(() => {
+            resolve("Server 1 Response");
+        }, 3000);
+    });
+    let promise2 = new Promise((resolve, reject) => {
+        setTimeout(() => {
+            resolve("Server 2 Response");
+        }, 1000);
+    });
+    let promise3 = new Promise((resolve, reject) => {
+        setTimeout(() => {
+            resolve("Server 3 Response");
+        }, 2000);
+    });
+
+    let result = await Promise.race([promise1, promise2, promise3]);
+    
+    console.log(result);
+}
+
+getFastestResponse();
