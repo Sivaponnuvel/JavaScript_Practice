@@ -38,3 +38,30 @@ const student = {
 convertToJSON(student);
 
 
+// Question 2 – JSON String to JavaScript Object
+// Interview Topics: JSON.parse(), JSON string, object property access, array of objects.
+// Task:
+// Create a function named convertToObject(jsonData).
+// Requirements:
+// 1. Accept a JSON string containing student details.
+// 2. Convert it into a JavaScript object using JSON.parse().
+// 3. Return the converted object.
+// 4. Display the student's name and course using console.log().
+// Test data:
+// const jsonData = '{"id":1,"name":"Siva","age":23,"course":"BCA"}';
+// Expected output:
+// Siva
+// BCA
+
+function convertToObject(jsonData) {
+    const studentObject = JSON.parse(jsonData);
+
+    console.log(studentObject.name);
+    console.log(studentObject.course);
+
+    return studentObject;
+}
+
+const jsonData = '{"id":1,"name":"Siva","age":23,"course":"BCA"}';
+
+convertToObject(jsonData);
