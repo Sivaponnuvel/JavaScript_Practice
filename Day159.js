@@ -29,3 +29,40 @@ async function getEmployeeDetails() {
 getEmployeeDetails();
 
 
+// Question 2 – Async/Await with Try & Catch
+// Interview Topics: async, await, Promise, throw, try, catch.
+// Task:
+// Create an async function named getProductDetails(productId).
+// Requirements:
+// 1. Create a Promise using new Promise().
+// 2. If productId is greater than 0, resolve with "Product Details Loaded".
+// 3. Otherwise, reject with "Invalid Product ID".
+// 4. Use await to get the Promise result.
+// 5. Handle errors using try...catch.
+// 6. Display the result or error message using console.log().
+// Test cases:
+// getProductDetails(101);
+// getProductDetails(0);
+// Expected output:
+// Product Details Loaded
+// Invalid Product ID
+
+async function getProductDetails(productId) {
+    const promise = new Promise((resolve, reject) => {
+        if (productId > 0) {
+            resolve("Product Details Loaded");
+        } else {
+            reject("Invalid Product ID");
+        }
+    });
+
+    try {
+        const result = await promise;
+        console.log(result);
+    } catch (error) {
+        console.log(error);
+    }
+}
+
+getProductDetails(101);
+getProductDetails(0);
